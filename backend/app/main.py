@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.routes import router
 
 
+import utils.transport
+import utils.session
 def _allowed_origins() -> list[str]:
     raw = os.getenv("ALLOWED_ORIGINS", "")
     origins = [origin.strip() for origin in raw.split(",") if origin.strip()]
